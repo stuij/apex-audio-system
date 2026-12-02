@@ -39,6 +39,7 @@ _ma_no_skip: .word 0x0
 
 	@ AAS_CODE_IN_IWRAM void AAS_MixAudio_NoChange( AAS_s8* mix_buffer, struct AAS_Channel chans[], int iterations );
 
+.type AAS_MixAudio_NoChange, %function
 AAS_MixAudio_NoChange:
 	stmfd sp!,{r4-r11,r14}
 	sub sp,sp,#16
@@ -58,6 +59,7 @@ AAS_MixAudio_NoChange:
 
 	@ AAS_CODE_IN_IWRAM void AAS_MixAudio( AAS_s8* mix_buffer, struct AAS_Channel chans[], int iterations );
 
+.type AAS_MixAudio, %function
 AAS_MixAudio:
 	stmfd sp!,{r4-r11,r14}
 	sub sp,sp,#16

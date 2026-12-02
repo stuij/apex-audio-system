@@ -211,6 +211,7 @@ add r12,pc,#0x460  @ adr r12,ma_buffer_start
 add r0,pc,#0x23c  @ adr r0,ma_again
 
 
+.type AAS_MixAudio_SetMode_BoostAndClip, %function
 AAS_MixAudio_SetMode_BoostAndClip:
 	adr r12,_ma_clip
 	adr r0,_ma_merge_clip_start
@@ -232,6 +233,7 @@ do_mods:
 	bx lr
 
 
+.type AAS_MixAudio_SetMode_Normal, %function
 AAS_MixAudio_SetMode_Normal:
 	adr r12,_ma_noclip
 	adr r0,_ma_merge_noclip_start
@@ -239,6 +241,7 @@ AAS_MixAudio_SetMode_Normal:
 	b do_mods
 	
 	
+.type AAS_MixAudio_SetMode_Boost, %function
 AAS_MixAudio_SetMode_Boost:
 	adr r12,_ma_noclip
 	adr r0,_ma_merge_boostnoclip_start
@@ -265,6 +268,7 @@ mov r14,#8
 sub r1,r1,#(20*8)
 
 
+.type AAS_MixAudio_SetMaxChans_4, %function
 AAS_MixAudio_SetMaxChans_4:
 	adr r12,_ma_4ch
 
@@ -281,18 +285,23 @@ do_mods2:
 	bx lr
 
 
+.type AAS_MixAudio_SetMaxChans_8, %function
 AAS_MixAudio_SetMaxChans_8:
 	adr r12,_ma_8ch
 	b do_mods2
+    bx lr
 	
 	
+.type AAS_MixAudio_SetMaxChans_2, %function
 AAS_MixAudio_SetMaxChans_2:
 	adr r12,_ma_2ch
 	b do_mods2
+    bx lr
 
 .pool
 
 
+.type AAS_DoDMA3, %function
 AAS_DoDMA3:
 	mov r3,#0x04000000
 	add r3,r3,#0xd4
